@@ -41,3 +41,31 @@
 }
 .s-photos { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 960px) { .s-photos { grid-template-columns: 1fr 1fr; } .s-photos figure:first-child { grid-column: auto; } .s-photos figure:first-child img { aspect-ratio: 1 / 1; } }
+
+/* без белых плашек: запись в рамке цвета студии, «входит/отдельно» в тёмном и пунктире */
+.s-prod .s-widget { background: linear-gradient(180deg, color-mix(in srgb, var(--c-accent) 16%, #fff), color-mix(in srgb, var(--c-accent) 7%, #fff)); border: 2px solid var(--c-accent);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--c-accent) 14%, transparent), 0 26px 56px color-mix(in srgb, var(--c-ink) 24%, transparent); }
+.s-prod .s-widget__title { color: var(--c-accent-deep, var(--c-accent)); }
+.s-prod .s-chip { background: #fff; }
+.s-incl > div:first-child { background: var(--c-ink); border-color: var(--c-ink); color: #eaf5f8; }
+.s-incl > div:first-child h3 { color: #fff; }
+.s-incl > div:first-child li::marker { color: #7fd0e6; }
+.s-incl > div:last-child { background: transparent; border: 2px dashed color-mix(in srgb, var(--c-accent) 55%, transparent); }
+.s-incl > div:last-child h3 { color: var(--c-accent-deep, var(--c-accent)); }
+
+/* фото: десять работ сеткой 5 в ряд */
+.s-photos { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+@media (max-width: 960px) { .s-photos { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 961px) and (max-height: 820px) { .s-photos img { height: auto; aspect-ratio: 1/1; } }
+/* отзывы лентой */
+.s-rib { overflow: hidden; display: grid; gap: 16px; margin: 0 calc(50% - 50vw); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.s-rib__row { display: flex; gap: 16px; width: max-content; margin: 0; padding: 0; list-style: none; animation: s-rib 110s linear infinite; }
+.s-rib__row--rev { animation-direction: reverse; animation-duration: 130s; }
+.s-rib__card { flex: 0 0 340px; box-sizing: border-box; padding: 20px; border-radius: var(--r); background: color-mix(in srgb, var(--c-accent) 10%, var(--c-canvas)); border: 1px solid color-mix(in srgb, var(--c-accent) 22%, transparent); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.s-rib__card blockquote { margin: 0; font-size: .95rem; line-height: 1.5; color: var(--c-ink); }
+.s-rib__card .s-reviews__who { margin: 0; font-size: .8rem; color: var(--c-ink-soft); }
+@keyframes s-rib { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .s-rib { overflow-x: auto; margin: 0; } .s-rib__row { animation: none; } .s-rib__card[aria-hidden] { display: none; } }
+@media (max-width: 600px) { .s-rib__card { flex-basis: 280px; } }
+/* остальные белые плашки – в оттенок студии */
+.s-steps__item, .s-promises li { background: color-mix(in srgb, var(--c-accent) 9%, var(--c-canvas)); border-color: color-mix(in srgb, var(--c-accent) 20%, transparent); }
