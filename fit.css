@@ -69,3 +69,5 @@
 @media (max-width: 600px) { .s-rib__card { flex-basis: 280px; } }
 /* остальные белые плашки – в оттенок студии */
 .s-steps__item, .s-promises li { background: color-mix(in srgb, var(--c-accent) 9%, var(--c-canvas)); border-color: color-mix(in srgb, var(--c-accent) 20%, transparent); }
+.s-lead--2 { margin-top: 8px; }
+@media (min-width: 961px) and (max-height: 820px) { .s-prod .s-lead--2 { margin-top: 4px; } }
