@@ -39,3 +39,5 @@
   .s-lite .s-hero h1 { font-size: 2.9rem; }
   .s-lite .s-hero__img img { aspect-ratio: auto; height: calc(100vh - 104px); max-height: 640px; object-position: 62% 50%; }
 }
+.s-photos { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 960px) { .s-photos { grid-template-columns: 1fr 1fr; } .s-photos figure:first-child { grid-column: auto; } .s-photos figure:first-child img { aspect-ratio: 1 / 1; } }
