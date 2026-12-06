@@ -71,3 +71,17 @@
 .s-steps__item, .s-promises li { background: color-mix(in srgb, var(--c-accent) 9%, var(--c-canvas)); border-color: color-mix(in srgb, var(--c-accent) 20%, transparent); }
 .s-lead--2 { margin-top: 8px; }
 @media (min-width: 961px) and (max-height: 820px) { .s-prod .s-lead--2 { margin-top: 4px; } }
+
+/* фото: на компьютере сетка, на телефоне лента, которая едет по горизонтали */
+.s-photos { display: block; overflow: hidden; }
+.s-ph-track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.s-dup { display: none; }
+@media (max-width: 960px) {
+  .s-ph-track { display: flex; gap: 10px; width: max-content; animation: s-ph 70s linear infinite; }
+  .s-dup { display: block; }
+  .s-photos figure { flex: 0 0 62vw; max-width: 280px; }
+  .s-photos figure:first-child { grid-column: auto; }
+  .s-photos img { aspect-ratio: 1 / 1; }
+}
+@keyframes s-ph { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .s-photos { overflow-x: auto; } .s-ph-track { animation: none; } .s-dup { display: none; } }
